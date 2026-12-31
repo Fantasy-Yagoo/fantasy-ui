@@ -1,0 +1,180 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens, mirrored from the Figma "Fantasy Yagoo" variables and styles.
+ * Figma space/* (2-32px) is already covered by Tailwind's 4px spacing scale,
+ * and Tailwind's md (768px) / lg (1024px) match the tablet / desktop rules.
+ */
+
+/* Team Theme: data-team on <html> selects the brand colors. */
+:root,
+[data-team="lg"] {
+  --brand-primary: #c30452;
+  --brand-primary-strong: #c30452;
+  --brand-subtle: #fbe8ef;
+  --brand-secondary: #000000;
+  --brand-on-primary: #ffffff;
+}
+
+[data-team="kt"] {
+  --brand-primary: #000000;
+  --brand-primary-strong: #1a1a1a;
+  --brand-subtle: #eeeeee;
+  --brand-secondary: #eb1c24;
+  --brand-on-primary: #ffffff;
+}
+
+[data-team="ssg"] {
+  --brand-primary: #ce0e2d;
+  --brand-primary-strong: #ce0e2d;
+  --brand-subtle: #fbe7ea;
+  --brand-secondary: #ffb81c;
+  --brand-on-primary: #ffffff;
+}
+
+[data-team="nc"] {
+  --brand-primary: #315288;
+  --brand-primary-strong: #315288;
+  --brand-subtle: #e9eef6;
+  --brand-secondary: #af917b;
+  --brand-on-primary: #ffffff;
+}
+
+[data-team="doosan"] {
+  --brand-primary: #131230;
+  --brand-primary-strong: #131230;
+  --brand-subtle: #e8e8f0;
+  --brand-secondary: #ed1c24;
+  --brand-on-primary: #ffffff;
+}
+
+[data-team="kia"] {
+  --brand-primary: #ea0029;
+  --brand-primary-strong: #d10025;
+  --brand-subtle: #fde6ea;
+  --brand-secondary: #06141f;
+  --brand-on-primary: #ffffff;
+}
+
+[data-team="lotte"] {
+  --brand-primary: #041e42;
+  --brand-primary-strong: #041e42;
+  --brand-subtle: #e6eaf1;
+  --brand-secondary: #d00f31;
+  --brand-on-primary: #ffffff;
+}
+
+[data-team="samsung"] {
+  --brand-primary: #074ca1;
+  --brand-primary-strong: #074ca1;
+  --brand-subtle: #e6eef8;
+  --brand-secondary: #c0c0c0;
+  --brand-on-primary: #ffffff;
+}
+
+[data-team="hanwha"] {
+  --brand-primary: #fc4e00;
+  --brand-primary-strong: #c23b00;
+  --brand-subtle: #ffede3;
+  --brand-secondary: #07111f;
+  --brand-on-primary: #ffffff;
+}
+
+[data-team="kiwoom"] {
+  --brand-primary: #570514;
+  --brand-primary-strong: #570514;
+  --brand-subtle: #f4e7e9;
+  --brand-secondary: #b07f4a;
+  --brand-on-primary: #ffffff;
+}
+
+@theme {
+  /* Base */
+  --color-canvas: #f4f5f7;
+  --color-surface: #ffffff;
+  --color-surface-2: #eef0f3;
+  --color-inverse: #111418;
+  --color-fg: #111418;
+  --color-fg-secondary: #5b6470;
+  --color-fg-tertiary: #8a929c;
+  --color-fg-inverse: #ffffff;
+  --color-line: #e3e6ea;
+  --color-line-strong: #c9ced5;
+  --color-win: #0a7f58;
+  --color-win-subtle: #e3f5ee;
+  --color-loss: #c8281c;
+  --color-loss-subtle: #fdecea;
+  --color-live: #e11d48;
+  --color-warning: #b54708;
+  --color-warning-subtle: #fef3e2;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+
+  --shadow-card: 0 2px 8px rgb(18 20 23 / 0.06);
+  --shadow-sheet: 0 -4px 16px rgb(18 20 23 / 0.12);
+
+  /* Text styles. Pair score, number and stat with font-display. */
+  --text-score: 3rem;
+  --text-score--line-height: 1;
+  --text-score--font-weight: 400;
+  --text-number: 1.75rem;
+  --text-number--line-height: 1.1;
+  --text-number--font-weight: 400;
+  --text-stat: 1.25rem;
+  --text-stat--line-height: 1.1;
+  --text-stat--letter-spacing: 0.2px;
+  --text-stat--font-weight: 400;
+  --text-h1: 1.5rem;
+  --text-h1--line-height: 1.35;
+  --text-h1--letter-spacing: -0.5px;
+  --text-h1--font-weight: 700;
+  --text-h2: 1.25rem;
+  --text-h2--line-height: 1.4;
+  --text-h2--letter-spacing: -0.3px;
+  --text-h2--font-weight: 700;
+  --text-h3: 1.0625rem;
+  --text-h3--line-height: 1.45;
+  --text-h3--letter-spacing: -0.2px;
+  --text-h3--font-weight: 700;
+  --text-body-lg: 1rem;
+  --text-body-lg--line-height: 1.5;
+  --text-body-lg--font-weight: 400;
+  --text-body-md: 0.9375rem;
+  --text-body-md--line-height: 1.5;
+  --text-body-md--font-weight: 500;
+  --text-body: 0.9375rem;
+  --text-body--line-height: 1.5;
+  --text-body--font-weight: 400;
+  --text-label-strong: 0.875rem;
+  --text-label-strong--line-height: 1.4;
+  --text-label-strong--font-weight: 700;
+  --text-label: 0.8125rem;
+  --text-label--line-height: 1.4;
+  --text-label--font-weight: 500;
+  --text-caption-strong: 0.75rem;
+  --text-caption-strong--line-height: 1.4;
+  --text-caption-strong--font-weight: 700;
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1.4;
+  --text-caption--font-weight: 400;
+}
+
+/* Inline: resolved at runtime, so utilities follow data-team and next/font. */
+@theme inline {
+  --color-brand: var(--brand-primary);
+  --color-brand-strong: var(--brand-primary-strong);
+  --color-brand-subtle: var(--brand-subtle);
+  --color-brand-secondary: var(--brand-secondary);
+  --color-on-brand: var(--brand-on-primary);
+
+  --font-sans: var(--font-noto-sans-kr), system-ui, sans-serif;
+  --font-display: var(--font-bebas-neue), var(--font-noto-sans-kr), sans-serif;
+}
+
+@layer base {
+  body {
+    @apply min-h-dvh bg-canvas font-sans text-body text-fg antialiased;
+  }
+}
